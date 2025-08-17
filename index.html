@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicadores de Qualidade - Tecnologia Assistiva na Escola</title>
+    Profa. Dra. Mary Andrioli 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-left: 5px solid #5e72e4;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .instructions h2 {
+            color: #5e72e4;
+            margin-bottom: 10px;
+        }
+        
+        .dimension {
+            margin-bottom: 40px;
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .dimension:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .dimension-title {
+            color: #5e72e4;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .indicator {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.3s ease;
+        }
+        
+        .indicator:hover {
+            background: #f0f0f0;
+        }
+        
+        .indicator-info {
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .indicator-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .indicator-questions {
+            font-size: 0.9em;
+            color: #666;
+            display: none;
+        }
+        
+        .show-questions {
+            color: #5e72e4;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .color-selector {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-btn.selected {
+            border-color: #333;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+        }
+        
+        .color-btn.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .color-verde {
+            background: #28a745;
+        }
+        
+        .color-amarelo {
+            background: #ffc107;
+        }
+        
+        .color-vermelho {
+            background: #dc3545;
+        }
+        
+        .action-buttons {
+            margin-top: 40px;
+            text-align: center;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(94, 114, 228, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(94, 114, 228, 0.5);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        #planoAcao {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        #planoAcao h2 {
+            color: #5e72e4;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+        
+        .resultado-section {
+            margin-bottom: 40px;
+        }
+        
+        .resultado-section h3 {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .resultado-verde h3 {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .resultado-amarelo h3 {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .resultado-vermelho h3 {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .indicator-result {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .indicator-result.verde {
+            border-left-color: #28a745;
+        }
+        
+        .indicator-result.amarelo {
+            border-left-color: #ffc107;
+        }
+        
+        .indicator-result.vermelho {
+            border-left-color: #dc3545;
+        }
+        
+        .action-field {
+            margin-top: 10px;
+        }
+        
+        .action-field label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #5e72e4;
+        }
+        
+        .action-field input,
+        .action-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .action-field input:focus,
+        .action-field textarea:focus {
+            outline: none;
+            border-color: #5e72e4;
+        }
+        
+        .action-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .dimension,
+            .instructions,
+            .header {
+                display: none !important;
+            }
+            
+            #planoAcao {
+                display: block !important;
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .print-header {
+            display: none;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+        
+        @media print {
+            .print-header {
+                display: block;
+            }
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Indicadores de Qualidade</h1>
+            <p>Tecnologia Assistiva na Escola - Avaliação Participativa</p>
+        </div>
+        
+        <div class="content">
+            <div class="instructions">
+                <h2>📋 Como usar esta ferramenta:</h2>
+                <ol>
+                    <li>Para cada indicador, selecione a cor que melhor representa a situação atual:</li>
+                    <li>🟢 <strong>Verde:</strong> Situação satisfatória</li>
+                    <li>🟡 <strong>Amarelo:</strong> Demanda atenção e melhorias</li>
+                    <li>🔴 <strong>Vermelho:</strong> Situação crítica</li>
+                    <li>Após avaliar todos os indicadores, clique em "Gerar Plano de Ação"</li>
+                    <li>Preencha as ações necessárias e imprima o plano</li>
+                </ol>
+            </div>
+            
+            <!-- Dimensões e Indicadores -->
+            <div id="dimensoes"></div>
+            
+            <div class="action-buttons no-print">
+                <button class="btn btn-primary" onclick="gerarPlano()">Gerar Plano de Ação</button>
+                <button class="btn btn-secondary" onclick="resetar()">Limpar Avaliação</button>
+            </div>
+            
+            <!-- Plano de Ação -->
+            <div id="planoAcao">
+                <div class="print-header">
+                    <h1>Plano de Ação - Tecnologia Assistiva</h1>
+                    <p>Escola: ___________________________________</p>
+                    <p>Data: ____/____/______</p>
+                </div>
+                
+                <h2 class="no-print">📊 Plano de Ação Gerado</h2>
+                <div id="planoConteudo"></div>
+                
+                <div class="action-buttons no-print" style="margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir/Salvar PDF</button>
+                    <button class="btn btn-secondary" onclick="voltarAvaliacao()">Voltar à Avaliação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const dimensoes = [
+            {
+                titulo: "Dimensão 1: Identificação e Avaliação de Necessidades",
+                indicadores: [
+                    {
+                        id: "1.1",
+                        titulo: "Diagnóstico participativo",
+                        perguntas: [
+                            "Todos os estudantes com deficiência têm suas necessidades identificadas?",
+                            "Os estudantes participam ativamente do processo?",
+                            "As famílias são ouvidas?",
+                            "Existe protocolo sistemático?"
+                        ]
+                    },
+                    {
+                        id: "1.2",
+                        titulo: "Reconhecimento de potencialidades",
+                        perguntas: [
+                            "A equipe valoriza habilidades e potencialidades?",
+                            "São observadas situações de maior sucesso?",
+                            "Recursos preferidos são conhecidos?",
+                            "Preferências orientam a seleção?"
+                        ]
+                    },
+                    {
+                        id: "1.3",
+                        titulo: "Avaliação contextualizada",
+                        perguntas: [
+                            "A avaliação considera todos os espaços?",
+                            "O contexto social é considerado?",
+                            "São identificadas barreiras diversas?",
+                            "A dinâmica é observada em diferentes momentos?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 2: Desenvolvimento e Seleção de Recursos",
+                indicadores: [
+                    {
+                        id: "2.1",
+                        titulo: "Processo colaborativo de criação",
+                        perguntas: [
+                            "Existe diálogo com estudantes e famílias?",
+                            "A escola pesquisa soluções existentes?",
+                            "Há criatividade no uso de materiais?",
+                            "As ideias são representadas antes da construção?"
+                        ]
+                    },
+                    {
+                        id: "2.2",
+                        titulo: "Viabilidade e sustentabilidade",
+                        perguntas: [
+                            "Recursos consideram disponibilidade de materiais?",
+                            "Custos são compatíveis?",
+                            "Existe planejamento para manutenção?",
+                            "Soluções são replicáveis?"
+                        ]
+                    },
+                    {
+                        id: "2.3",
+                        titulo: "Experimentação e ajustes",
+                        perguntas: [
+                            "Recursos são testados em situação real?",
+                            "O estudante opina sobre funcionalidade?",
+                            "São realizados ajustes baseados em feedback?",
+                            "Existe flexibilidade para modificações?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 3: Implementação e Uso Pedagógico",
+                indicadores: [
+                    {
+                        id: "3.1",
+                        titulo: "Integração curricular",
+                        perguntas: [
+                            "TA está integrada ao planejamento?",
+                            "Recursos promovem participação curricular?",
+                            "Professores conhecem os recursos?",
+                            "TA é vista como facilitadora?"
+                        ]
+                    },
+                    {
+                        id: "3.2",
+                        titulo: "Uso em diferentes contextos",
+                        perguntas: [
+                            "Recursos acompanham o estudante?",
+                            "Há continuidade casa-escola?",
+                            "São usados em atividades diversas?",
+                            "Estudante tem autonomia de uso?"
+                        ]
+                    },
+                    {
+                        id: "3.3",
+                        titulo: "Promoção da autonomia",
+                        perguntas: [
+                            "TA promove independência?",
+                            "Estudante usa recursos sem apoio constante?",
+                            "Há redução progressiva do suporte?",
+                            "Recursos ampliam participação social?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 4: Formação e Suporte Profissional",
+                indicadores: [
+                    {
+                        id: "4.1",
+                        titulo: "Capacitação da equipe",
+                        perguntas: [
+                            "Profissionais recebem formação sobre TA?",
+                            "Há formação continuada?",
+                            "Professores sentem-se seguros?",
+                            "Existe troca de experiências?"
+                        ]
+                    },
+                    {
+                        id: "4.2",
+                        titulo: "Trabalho colaborativo",
+                        perguntas: [
+                            "Existe equipe multidisciplinar?",
+                            "Há planejamento conjunto regular?",
+                            "Profissionais de apoio são integrados?",
+                            "Colaboração é documentada?"
+                        ]
+                    },
+                    {
+                        id: "4.3",
+                        titulo: "Suporte técnico e pedagógico",
+                        perguntas: [
+                            "Professores têm a quem recorrer?",
+                            "Existe apoio para manutenção?",
+                            "Há orientação para adaptações?",
+                            "Suporte é ágil e resolutivo?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 5: Acompanhamento e Avaliação",
+                indicadores: [
+                    {
+                        id: "5.1",
+                        titulo: "Monitoramento contínuo",
+                        perguntas: [
+                            "Uso da TA é acompanhado sistematicamente?",
+                            "São verificadas mudanças nas necessidades?",
+                            "Há registros sobre eficácia?",
+                            "Famílias participam do acompanhamento?"
+                        ]
+                    },
+                    {
+                        id: "5.2",
+                        titulo: "Avaliação de resultados",
+                        perguntas: [
+                            "Expectativas são claramente definidas?",
+                            "Resultados são comparados com objetivos?",
+                            "Estudante participa da avaliação?",
+                            "São utilizados diferentes instrumentos?"
+                        ]
+                    },
+                    {
+                        id: "5.3",
+                        titulo: "Revisão e aprimoramento",
+                        perguntas: [
+                            "Estratégias são revisadas periodicamente?",
+                            "Há flexibilidade para mudanças?",
+                            "Lições aprendidas são documentadas?",
+                            "Plano é atualizado conforme necessidades?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 6: Gestão e Infraestrutura",
+                indicadores: [
+                    {
+                        id: "6.1",
+                        titulo: "Recursos materiais e financeiros",
+                        perguntas: [
+                            "Escola possui orçamento para TA?",
+                            "Há espaço adequado para recursos?",
+                            "Existem parcerias?",
+                            "Recursos básicos estão disponíveis?"
+                        ]
+                    },
+                    {
+                        id: "6.2",
+                        titulo: "Articulação institucional",
+                        perguntas: [
+                            "TA está no PPP?",
+                            "Gestão apoia ações de TA?",
+                            "Há articulação com rede de apoio?",
+                            "Políticas são implementadas?"
+                        ]
+                    },
+                    {
+                        id: "6.3",
+                        titulo: "Acessibilidade do ambiente",
+                        perguntas: [
+                            "Espaços permitem uso de TA?",
+                            "Há acessibilidade digital?",
+                            "Mobiliário é adaptável?",
+                            "Sinalização considera necessidades?"
+                        ]
+                    }
+                ]
+            },
+            {
+                titulo: "Dimensão 7: Participação e Protagonismo",
+                indicadores: [
+                    {
+                        id: "7.1",
+                        titulo: "Voz do estudante",
+                        perguntas: [
+                            "Estudantes são consultados?",
+                            "Opiniões são valorizadas?",
+                            "Há espaços para expressar satisfação?",
+                            "Participam do desenvolvimento?"
+                        ]
+                    },
+                    {
+                        id: "7.2",
+                        titulo: "Engajamento familiar",
+                        perguntas: [
+                            "Famílias são parceiras ativas?",
+                            "Recebem orientação?",
+                            "Participam das decisões?",
+                            "Sugestões são acolhidas?"
+                        ]
+                    },
+                    {
+                        id: "7.3",
+                        titulo: "Cultura inclusiva",
+                        perguntas: [
+                            "Comunidade valoriza TA?",
+                            "Colegas apoiam uso de recursos?",
+                            "Há sensibilização sobre TA?",
+                            "TA é vista como direito?"
+                        ]
+                    }
+                ]
+            }
+        ];
+        
+        let avaliacoes = {};
+        
+        function inicializar() {
+            const container = document.getElementById('dimensoes');
+            container.innerHTML = '';
+            
+            dimensoes.forEach((dimensao, dimIndex) => {
+                const dimDiv = document.createElement('div');
+                dimDiv.className = 'dimension';
+                
+                const dimTitle = document.createElement('h2');
+                dimTitle.className = 'dimension-title';
+                dimTitle.textContent = dimensao.titulo;
+                dimDiv.appendChild(dimTitle);
+                
+                dimensao.indicadores.forEach(indicador => {
+                    const indDiv = document.createElement('div');
+                    indDiv.className = 'indicator';
+                    
+                    const infoDiv = document.createElement('div');
+                    infoDiv.className = 'indicator-info';
+                    
+                    const titleDiv = document.createElement('div');
+                    titleDiv.className = 'indicator-title';
+                    titleDiv.textContent = `${indicador.id} - ${indicador.titulo}`;
+                    infoDiv.appendChild(titleDiv);
+                    
+                    const questionsBtn = document.createElement('div');
+                    questionsBtn.className = 'show-questions';
+                    questionsBtn.textContent = 'Ver perguntas orientadoras';
+                    questionsBtn.onclick = function() {
+                        const questionsDiv = this.nextElementSibling;
+                        if (questionsDiv.style.display === 'none' || !questionsDiv.style.display) {
+                            questionsDiv.style.display = 'block';
+                            this.textContent = 'Ocultar perguntas';
+                        } else {
+                            questionsDiv.style.display = 'none';
+                            this.textContent = 'Ver perguntas orientadoras';
+                        }
+                    };
+                    infoDiv.appendChild(questionsBtn);
+                    
+                    const questionsDiv = document.createElement('div');
+                    questionsDiv.className = 'indicator-questions';
+                    questionsDiv.innerHTML = '<ul>' + 
+                        indicador.perguntas.map(p => `<li>${p}</li>`).join('') + 
+                        '</ul>';
+                    infoDiv.appendChild(questionsDiv);
+                    
+                    indDiv.appendChild(infoDiv);
+                    
+                    const selectorDiv = document.createElement('div');
+                    selectorDiv.className = 'color-selector';
+                    
+                    ['verde', 'amarelo', 'vermelho'].forEach(cor => {
+                        const btn = document.createElement('button');
+                        btn.className = `color-btn color-${cor}`;
+                        btn.onclick = function() {
+                            avaliacoes[indicador.id] = {
+                                cor: cor,
+                                titulo: indicador.titulo,
+                                dimensao: dimensao.titulo
+                            };
+                            
+                            // Remove seleção anterior
+                            this.parentElement.querySelectorAll('.color-btn').forEach(b => {
+                                b.classList.remove('selected');
+                            });
+                            
+                            // Adiciona seleção atual
+                            this.classList.add('selected');
+                        };
+                        
+                        const tooltip = document.createElement('div');
+                        tooltip.className = 'tooltip';
+                        tooltip.appendChild(btn);
+                        
+                        selectorDiv.appendChild(tooltip);
+                    });
+                    
+                    indDiv.appendChild(selectorDiv);
+                    dimDiv.appendChild(indDiv);
+                });
+                
+                container.appendChild(dimDiv);
+            });
+        }
+        
+        function gerarPlano() {
+            const planoDiv = document.getElementById('planoAcao');
+            const conteudoDiv = document.getElementById('planoConteudo');
+            
+            // Verifica se todos os indicadores foram avaliados
+            const totalIndicadores = dimensoes.reduce((acc, dim) => acc + dim.indicadores.length, 0);
+            if (Object.keys(avaliacoes).length < totalIndicadores) {
+                alert('Por favor, avalie todos os indicadores antes de gerar o plano de ação.');
+                return;
+            }
+            
+            // Organiza os resultados por cor
+            const resultados = {
+                verde: [],
+                amarelo: [],
+                vermelho: []
+            };
+            
+            for (let id in avaliacoes) {
+                resultados[avaliacoes[id].cor].push({
+                    id: id,
+                    ...avaliacoes[id]
+                });
+            }
+            
+            // Gera o HTML do plano
+            let html = '';
+            
+            // Indicadores Verdes
+            if (resultados.verde.length > 0) {
+                html += `
+                    <div class="resultado-section resultado-verde">
+                        <h3>✅ Indicadores em Situação Satisfatória (${resultados.verde.length})</h3>
+                        <p><strong>Pontos fortes a serem mantidos e compartilhados:</strong></p>
+                `;
+                
+                resultados.verde.forEach(ind => {
+                    html += `
+                        <div class="indicator-result verde">
+                            <strong>${ind.id} - ${ind.titulo}</strong>
+                            <div class="action-field">
+                                <label>Boas práticas a compartilhar:</label>
+                                <textarea placeholder="Descreva as práticas exitosas que podem ser replicadas..."></textarea>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            // Indicadores Amarelos
+            if (resultados.amarelo.length > 0) {
+                html += `
+                    <div class="resultado-section resultado-amarelo">
+                        <h3>⚠️ Indicadores que Demandam Atenção (${resultados.amarelo.length})</h3>
+                        <p><strong>Ações de melhoria necessárias:</strong></p>
+                `;
+                
+                resultados.amarelo.forEach(ind => {
+                    html += `
+                        <div class="indicator-result amarelo">
+                            <strong>${ind.id} - ${ind.titulo}</strong>
+                            <div class="action-field">
+                                <label>Ação proposta:</label>
+                                <textarea placeholder="Descreva a ação de melhoria..."></textarea>
+                            </div>
+                            <div class="action-field">
+                                <label>Responsável:</label>
+                                <input type="text" placeholder="Nome do responsável">
+                            </div>
+                            <div class="action-field">
+                                <label>Prazo:</label>
+                                <input type="date">
+                            </div>
+                            <div class="action-field">
+                                <label>Recursos necessários:</label>
+                                <input type="text" placeholder="Materiais, formação, parcerias...">
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            // Indicadores Vermelhos
+            if (resultados.vermelho.length > 0) {
+                html += `
+                    <div class="resultado-section resultado-vermelho">
+                        <h3>🚨 Indicadores em Situação Crítica (${resultados.vermelho.length})</h3>
+                        <p><strong>Ações prioritárias e urgentes:</strong></p>
+                `;
+                
+                resultados.vermelho.forEach(ind => {
+                    html += `
+                        <div class="indicator-result vermelho">
+                            <strong>${ind.id} - ${ind.titulo}</strong>
+                            <div class="action-field">
+                                <label>Ação prioritária:</label>
+                                <textarea placeholder="Descreva a ação urgente necessária..."></textarea>
+                            </div>
+                            <div class="action-field">
+                                <label>Responsável principal:</label>
+                                <input type="text" placeholder="Nome do responsável">
+                            </div>
+                            <div class="action-field">
+                                <label>Equipe de apoio:</label>
+                                <input type="text" placeholder="Outros envolvidos">
+                            </div>
+                            <div class="action-field">
+                                <label>Prazo imediato:</label>
+                                <input type="date">
+                            </div>
+                            <div class="action-field">
+                                <label>Recursos urgentes:</label>
+                                <textarea placeholder="Detalhe os recursos necessários com urgência..."></textarea>
+                            </div>
+                            <div class="action-field">
+                                <label>Indicadores de sucesso:</label>
+                                <input type="text" placeholder="Como saberemos que melhorou?">
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            // Adiciona campos gerais
+            html += `
+                <div class="resultado-section" style="margin-top: 40px; padding: 20px; background: #f0f4ff;">
+                    <h3>📝 Observações Gerais</h3>
+                    <div class="action-field">
+                        <label>Participantes da avaliação:</label>
+                        <textarea placeholder="Liste os nomes e funções dos participantes..."></textarea>
+                    </div>
+                    <div class="action-field">
+                        <label>Data da próxima avaliação:</label>
+                        <input type="date">
+                    </div>
+                    <div class="action-field">
+                        <label>Observações adicionais:</label>
+                        <textarea placeholder="Registre outras informações relevantes..."></textarea>
+                    </div>
+                </div>
+            `;
+            
+            conteudoDiv.innerHTML = html;
+            planoDiv.style.display = 'block';
+            
+            // Rola a página até o plano
+            planoDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetar() {
+            if (confirm('Tem certeza que deseja limpar toda a avaliação?')) {
+                avaliacoes = {};
+                document.querySelectorAll('.color-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                document.getElementById('planoAcao').style.display = 'none';
+            }
+        }
+        
+        function voltarAvaliacao() {
+            document.getElementById('planoAcao').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Inicializa a página
+        window.onload = inicializar;
+    </script>
+</body>
+</html>
